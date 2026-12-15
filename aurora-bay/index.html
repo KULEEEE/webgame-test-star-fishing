@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071827">
+<title>별낚시 · 오로라 만</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 75%,#143548,#061322 70%);color:#eef7f6;font:16px/1.45 system-ui,sans-serif;padding:14px}main{width:min(100%,740px)}header,footer,.hud{display:flex;align-items:center;justify-content:space-between;gap:10px}h1,h2,p{margin:0}h1{font-size:clamp(22px,4vw,34px);letter-spacing:-.08em}header small{font-weight:500;color:#9db9c6;font-size:13px;letter-spacing:0;margin-left:7px}.stats{font-variant-numeric:tabular-nums;color:#aec5cf;font-size:14px}.stats b{color:#ffe6a0;font-size:20px}.sea{position:relative;isolation:isolate;overflow:hidden;height:clamp(290px,70svh,610px);margin:12px 0;border:1px solid #355a68;border-radius:22px;background:#123346;touch-action:manipulation}.hud{position:absolute;inset:15px 16px auto;color:#effaff;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #001123}.clock{height:3px;position:absolute;background:#9af4d9;top:0;width:100%;transform-origin:left}.target{position:absolute;border:0;background:transparent;width:54px;height:54px;display:grid;place-items:center;padding:0;cursor:pointer;color:#fff4c5;-webkit-tap-highlight-color:transparent}.target span{display:grid;place-items:center;font:34px/1 Georgia,serif;width:38px;height:38px;border:1px solid #e6ffff77;border-radius:50%;background:#284b63bb;text-shadow:0 0 9px #ffe4a3;box-shadow:0 0 13px #81f2e740}.target.gold span{color:#fff39b;background:#885421;border:2px dashed #fff19c;box-shadow:0 0 16px #ffcd6588}.target:focus-visible,.start:focus-visible{outline:3px solid white;outline-offset:1px;border-radius:50px}.panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;justify-items:center;padding:16px;background:linear-gradient(transparent,#05192999 36%,#051929af 65%,transparent)}h2{font-size:clamp(30px,6vw,48px);letter-spacing:-.07em;text-shadow:0 2px 16px #071622}.panel p{margin:10px 0 19px;line-height:1.65;font-size:15px;white-space:pre-line}.start{cursor:pointer;padding:12px 27px;border:none;border-radius:28px;background:#ffe09b;color:#203343;font:700 16px system-ui}.burst{position:absolute;pointer-events:none;font:bold 21px/1 system-ui;color:#fff3aa;text-shadow:0 1px 4px #142033;animation:rise .48s ease-out forwards}@keyframes rise{to{transform:translateY(-31px);opacity:0}}footer{color:#a9c2cf;font-size:13px}footer b{color:#ffdf97}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.burst{animation:none}}
+
+/* Lake Mývatn by Vincent Guth, https://unsplash.com/photos/Sdc35GnHgvI */
+.sea {
+  background: linear-gradient(180deg, #08162470, transparent 30%, #06233322 68%, #03142070),
+              url("aurora-bay.webp") 53% center / cover no-repeat, #193747;
+}
+.panel {
+  background: radial-gradient(ellipse at center, #051522bd 0%, #05152266 35%, transparent 74%);
+  text-shadow: 0 1px 5px #061725;
+}
+.target span {
+  background: radial-gradient(circle at 36% 25%, #d7fff94d, #09233ac9 62%);
+  box-shadow: inset 0 1px 4px #fff5, 0 2px 8px #00132099;
+}
+.target.gold span {
+  background: radial-gradient(circle at 36% 25%, #fee2a8b3, #68411fe6 68%);
+}
+.burst::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 26px;
+  width: 38px;
+  height: 13px;
+  border: 1px solid #dcfffcbb;
+  border-radius: 50%;
+  animation: ripple .48s ease-out forwards;
+}
+@keyframes ripple {
+  from { transform: translate(-50%,-50%) scale(.35); }
+  to { transform: translate(-50%,25px) scale(1.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .burst::before { display: none; } }
+</style>
+</head><body><main>
+<header><h1>별낚시 <small>오로라 만</small></h1><div class="stats">점수 <b id="score">0</b></div></header>
+<section class="sea" aria-label="별낚시 게임판">
+<div class="clock"></div>
+<div class="hud"><span id="chain">연속 0</span><span><b id="time">20</b>초</span></div>
+<button class="target" aria-label="첫 번째 별 낚기" hidden><span>✦</span></button>
+<button class="target" aria-label="두 번째 별 낚기" hidden><span>✦</span></button>
+<button class="target gold" aria-label="황금별 낚기" hidden><span>★</span></button>
+<div class="panel"><h2>밤바다에 별이 떴다</h2><p>20초 동안 별을 낚아보세요.
+빠르게 이어 낚으면 콤보, 황금별은 +3점!</p><button class="start">낚시 시작</button></div>
+</section><footer><span>연속 3회마다 +2점</span><span>최고 기록 <b id="best">0</b>점</span></footer></main>
+<script src="game.js"></script></body></html>

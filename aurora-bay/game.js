@@ -96,6 +96,5 @@ for (const target of targets) {
   };
 }
 new ResizeObserver(() => {
-  paintBay(get('canvas'), sea.clientWidth, sea.clientHeight);
   targets.filter(target => !target.hidden).forEach(place);
 }).observe(sea);
