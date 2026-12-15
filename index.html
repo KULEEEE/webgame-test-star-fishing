@@ -1,47 +1,22 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>별낚시</title>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071827">
+<title>별낚시 · 오로라 만</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#071623;color:#fff6de;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100svh;padding:16px}main{width:min(100%,450px)}header,footer{display:flex;align-items:center;justify-content:space-between}h1{font-size:27px;margin:0}.stats{display:flex;gap:16px;font-variant-numeric:tabular-nums}.sea{height:min(65svh,520px);min-height:230px;position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at 75% 30%,#305864,transparent 55%),linear-gradient(#11273d,#24495b 64%,#146573 65%,#083643);margin:15px 0;border:1px solid #43606b;isolation:isolate}.moon{position:absolute;right:14%;top:14%;width:60px;height:60px;border-radius:50%;background:#ffe7aa;box-shadow:0 0 36px #ffe7aa44}.sea:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff8 1px,transparent 1.5px);background-size:53px 47px;opacity:.5}.sea:after{content:"";position:absolute;inset:65% 0 0;background:repeating-linear-gradient(173deg,transparent 0 18px,#abe9da20 19px,transparent 21px);z-index:-1}.panel{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;background:#07162378;padding:18px}.panel h2{font-size:clamp(26px,7vw,38px);margin:0;letter-spacing:-.06em}.panel p{line-height:1.6;font-size:15px}.start{border:0;border-radius:40px;background:#ffe49a;color:#142c38;padding:13px 26px;font:inherit;font-weight:750;cursor:pointer}.star{position:absolute;width:64px;height:64px;background:none;border:0;cursor:pointer;touch-action:manipulation;color:#ffe998;filter:drop-shadow(0 0 8px #ffc35a);font:52px/1 system-ui;padding:0}.star:active{transform:scale(.92)}footer{color:#b8cfcd;font-size:14px}[hidden]{display:none}
-</style><main><header><h1>별낚시</h1><div class="stats"><span>점수 <b id="score">0</b></span><span>남은 시간 <b id="time">20</b>초</span></div></header><section class="sea" aria-label="별낚시 게임판"><i class="moon"></i><button hidden class="star" aria-label="별 낚기">★</button><div class="panel"><h2>밤바다에 별이 떴다</h2><p>20초 동안 반짝이는 별을 톡톡 낚아보세요.</p><button class="start">낚시 시작</button></div></section><footer><span>별 하나에 1점</span><span>최고 기록 <b id="best">0</b>점</span></footer></main>
-<script>
-const get=s=>document.querySelector(s);
-const sea=get('.sea'), star=get('.star'), panel=get('.panel'), start=get('.start');
-let points=0, record=0, deadline=0, timer;
-try{record=Number(localStorage.getItem('starFishingBest'))||0}catch{}
-get('#best').textContent=record;
-function move(){
-  star.style.left=Math.random()*(sea.clientWidth-star.offsetWidth)+'px';
-  star.style.top=Math.random()*(sea.clientHeight-star.offsetHeight)+'px';
-}
-function tick(){
-  const remaining=Math.max(0,Math.ceil((deadline-performance.now())/1000));
-  get('#time').textContent=remaining;
-  if(remaining)return true;
-  clearInterval(timer);
-  deadline=0;
-  star.hidden=true;
-  panel.hidden=false;
-  get('h2').textContent=points+'개의 별을 낚았어요';
-  panel.querySelector('p').textContent=points>record?'새로운 최고 기록이에요!':'밤바다에 다시 별이 떠올라요.';
-  record=Math.max(record,points);
-  get('#best').textContent=record;
-  try{localStorage.setItem('starFishingBest',record)}catch{}
-  start.textContent='다시 낚기';
-  start.focus();
-  return false;
-}
-start.onclick=()=>{
-  points=0;
-  get('#score').textContent=0;
-  deadline=performance.now()+20000;
-  panel.hidden=true;
-  star.hidden=false;
-  move();star.focus();tick();
-  timer=setInterval(tick,100);
-};
-star.onclick=()=>{
-  if(!deadline||!tick())return;
-  get('#score').textContent=++points;
-  move();
-};
-window.addEventListener('resize',()=>{if(deadline)move()});
-</script></html>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 75%,#143548,#061322 70%);color:#eef7f6;font:16px/1.45 system-ui,sans-serif;padding:14px}main{width:min(100%,740px)}header,footer,.hud{display:flex;align-items:center;justify-content:space-between;gap:10px}h1,h2,p{margin:0}h1{font-size:clamp(22px,4vw,34px);letter-spacing:-.08em}header small{font-weight:500;color:#9db9c6;font-size:13px;letter-spacing:0;margin-left:7px}.stats{font-variant-numeric:tabular-nums;color:#aec5cf;font-size:14px}.stats b{color:#ffe6a0;font-size:20px}.sea{position:relative;isolation:isolate;overflow:hidden;height:clamp(290px,70svh,610px);margin:12px 0;border:1px solid #355a68;border-radius:22px;background:#123346;touch-action:manipulation}.sea canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.hud{position:absolute;inset:15px 16px auto;color:#effaff;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #001123}.clock{height:3px;position:absolute;background:#9af4d9;top:0;width:100%;transform-origin:left}.target{position:absolute;border:0;background:transparent;width:54px;height:54px;display:grid;place-items:center;padding:0;cursor:pointer;color:#fff4c5;-webkit-tap-highlight-color:transparent}.target span{display:grid;place-items:center;font:34px/1 Georgia,serif;width:38px;height:38px;border:1px solid #e6ffff77;border-radius:50%;background:#284b63bb;text-shadow:0 0 9px #ffe4a3;box-shadow:0 0 13px #81f2e740}.target.gold span{color:#fff39b;background:#885421;border:2px dashed #fff19c;box-shadow:0 0 16px #ffcd6588}.target:focus-visible,.start:focus-visible{outline:3px solid white;outline-offset:1px;border-radius:50px}.panel{position:absolute;inset:0;display:grid;place-content:center;text-align:center;justify-items:center;padding:16px;background:linear-gradient(transparent,#05192999 36%,#051929af 65%,transparent)}h2{font-size:clamp(30px,6vw,48px);letter-spacing:-.07em;text-shadow:0 2px 16px #071622}.panel p{margin:10px 0 19px;line-height:1.65;font-size:15px;white-space:pre-line}.start{cursor:pointer;padding:12px 27px;border:none;border-radius:28px;background:#ffe09b;color:#203343;font:700 16px system-ui}.burst{position:absolute;pointer-events:none;font:bold 21px/1 system-ui;color:#fff3aa;text-shadow:0 1px 4px #142033;animation:rise .48s ease-out forwards}@keyframes rise{to{transform:translateY(-31px);opacity:0}}footer{color:#a9c2cf;font-size:13px}footer b{color:#ffdf97}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.burst{animation:none}}
+</style>
+</head><body><main>
+<header><h1>별낚시 <small>오로라 만</small></h1><div class="stats">점수 <b id="score">0</b></div></header>
+<section class="sea" aria-label="별낚시 게임판">
+<canvas aria-hidden="true"></canvas><div class="clock"></div>
+<div class="hud"><span id="chain">연속 0</span><span><b id="time">20</b>초</span></div>
+<button class="target" aria-label="첫 번째 별 낚기" hidden><span>✦</span></button>
+<button class="target" aria-label="두 번째 별 낚기" hidden><span>✦</span></button>
+<button class="target gold" aria-label="황금별 낚기" hidden><span>★</span></button>
+<div class="panel"><h2>밤바다에 별이 떴다</h2><p>20초 동안 별을 낚아보세요.
+빠르게 이어 낚으면 콤보, 황금별은 +3점!</p><button class="start">낚시 시작</button></div>
+</section><footer><span>연속 3회마다 +2점</span><span>최고 기록 <b id="best">0</b>점</span></footer></main>
+<script src="scene.js"></script><script src="game.js"></script></body></html>
